@@ -1,0 +1,53 @@
+"A datetime string with format `Y-m-d H:i:s`, e.g. `2018-05-23 13:43:32`."
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+type Query {
+    kats: [Kat!]! @all
+
+    ingatlans(
+        kat_id: ID @eq
+        orderBy: [OrderByClause!] @orderBy(columns: ["ar", "datum", "kat_id"])
+    ): [Ingatlan!]! @all
+
+    ingatlan(id: ID! @eq): Ingatlan @find
+}
+
+type Mutation {
+    createIngatlan(
+        kat_id: ID!
+        leiras: String!
+        datum: DateTime
+        teher: Boolean!
+        ar: Int!
+        kep: String!
+    ): Ingatlan! @create
+
+    updateIngatlan(
+        id: ID!
+        kat_id: ID
+        leiras: String
+        datum: DateTime
+        teher: Boolean
+        ar: Int
+        kep: String
+    ): Ingatlan! @update
+
+    deleteIngatlan(id: ID! @whereKey): Ingatlan @delete
+}
+
+type Kat {
+    id: ID!
+    katnev: String!
+    ingatlans: [Ingatlan!]! @hasMany
+}
+
+type Ingatlan {
+    id: ID!
+    kat_id: ID!
+    leiras: String!
+    datum: DateTime!
+    teher: Boolean!
+    ar: Int!
+    kep: String!
+    kat: Kat! @belongsTo
+}
